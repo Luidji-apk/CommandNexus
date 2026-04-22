@@ -1,0 +1,253 @@
+# Delta Code Agent Configuration
+# V9 - Ultimate AI Hub
+
+version: "9.0"
+codename: "APEX"
+
+# === NEXUS CORE ===
+core:
+  name: "Delta Code Agent"
+  mode: "hybrid"  # parallel, sequential, hybrid
+  weapon_mode: false
+  stream_enabled: true
+  parallel_tasks: 3
+
+# === AGENTS ===
+agents:
+  cline:
+    enabled: true
+    priority: 1
+    strength: "code,vibe_coding,debugging"
+    path: "cline"  # 或 "cline.bat" no Windows
+    model_preference: "claude-sonnet"
+    max_tokens: 200000
+    cost_tier: "premium"
+    
+  gemini:
+    enabled: true
+    priority: 2
+    strength: "multimodal,analysis,creative"
+    path: "gemini"
+    model_preference: "gemini-2.5-pro"
+    max_tokens: 100000
+    cost_tier: "premium"
+    
+  hermes:
+    enabled: true
+    priority: 3
+    strength: "cli,automation,scripting"
+    path: "hermes"
+    model_preference: "hermes-3"
+    max_tokens: 128000
+    cost_tier: "premium"
+    
+  # Additional agents can be added
+  ollama:
+    enabled: true
+    priority: 4
+    strength: "local,privacy,offline"
+    path: "ollama"
+    model_preference: "llama3.3:70b"
+    max_tokens: 32000
+    cost_tier: "free"
+    
+  openai:
+    enabled: false
+    priority: 5
+    strength: "general,chat"
+    path: "api"
+    model_preference: "gpt-4o"
+    max_tokens: 128000
+    cost_tier: "premium"
+
+# === AUTO-SELECTION ===
+auto_selection:
+  enabled: true
+  analyze_before_choice: true
+  consider_cost: true
+  prefer_free_local: true
+  fallback_enabled: true
+  
+  analysis_criteria:
+    - task_complexity
+    - code_likelihood
+    - multimodal_needs
+    - speed_requirement
+    - cost_optimization
+
+# === TUI ===
+tui:
+  theme: "nexus_dark"
+  dashboard_position: "top_left"
+  show_thoughts: true
+  show_actions: true
+  show_agent_status: true
+  animate: true
+  refresh_rate: 0.5
+  
+  colors:
+    primary: "#00ff88"
+    secondary: "#00ccff"
+    accent: "#ff00ff"
+    warning: "#ffaa00"
+    error: "#ff3366"
+    background: "#0a0a0f"
+    text: "#ffffff"
+
+# === TOKEN OPTIMIZER ===
+token_optimizer:
+  enabled: true
+  aggressive_mode: false
+  
+  strategies:
+    - context_compression
+    - smart_chunking
+    - deduplication
+    - semantic_filtering
+    
+  selection_priority:
+    - local_free
+    - local_paid
+    - api_free_tier
+    - api_paid
+    
+  max_context_ratio: 0.8
+
+# === TOOL WORKSHOP ===
+tools:
+  custom_tools_dir: "tools/custom"
+  native_tools_enabled: true
+  
+  # Unique tools - NO DUPLICATES
+  native:
+    - name: "nexus_file_op"
+      type: "file_operation"
+      description: "Unified file operations with smart caching"
+      
+    - name: "nexus_search"
+      type: "search"
+      description: "Semantic search across project and web"
+      
+    - name: "nexus_execute"
+      type: "execution"
+      description: "Safe command execution with sandbox"
+      
+    - name: "nexus_analyze"
+      type: "analysis"
+      description: "Deep code and project analysis"
+      
+    - name: "nexus_deploy"
+      type: "deployment"
+      description: "One-click deployment to multiple platforms"
+      
+    - name: "nexus_test"
+      type: "testing"
+      description: "Comprehensive testing suite generator"
+      
+    - name: "nexus_doc"
+      type: "documentation"
+      description: "Auto-generate documentation"
+      
+    - name: "nexus_refactor"
+      type: "refactoring"
+      description: "Intelligent code refactoring"
+
+# === SKILLS ===
+skills:
+  custom_skills_dir: "skills/custom"
+  
+  # Unique powerful skills
+  nexus_skills:
+    - skill: "nexus_code_master"
+      description: "Ultimate coding skill for any language"
+      
+    - skill: "nexus_architecture"
+      description: "System architecture design"
+      
+    - skill: "nexus_security"
+      description: "Security analysis and hardening"
+      
+    - skill: "nexus_debug_pro"
+      description: "Advanced debugging and troubleshooting"
+      
+    - skill: "nexus_performance"
+      description: "Performance optimization"
+      
+    - skill: "nexus_vibe_coder"
+      description: "Vibe coding with best practices"
+
+# === PROJECT LAYER ===
+project_layer:
+  enabled: true
+  auto_detect: true
+  
+  capabilities:
+    - code_understanding
+    - dependency_analysis
+    - architecture_review
+    - refactoring_planning
+    - testing_strategy
+    
+  vcs_integration:
+    - git
+    - github
+    
+# === CLI IDE ===
+ide:
+  enabled: true
+  syntax_highlighting: true
+  autocomplete: true
+  lsp_support: true
+  
+  themes:
+    - nexus_dark
+    - matrix_green
+    - cyberpunk
+    
+  features:
+    - multi_file_editing
+    - search_replace
+    - git_integration
+    - terminal_integration
+
+# === WEAPON MODE ===
+weapon_mode:
+  enabled: false  # Activate manually
+  description: "Maximum power mode for critical missions"
+  
+  features:
+    - all_agents_active
+    - parallel_execution
+    - no_resource_limits
+    - aggressive_optimization
+    - full_logging
+
+# === LOGGING ===
+logging:
+  level: "INFO"
+  file: "logs/nexus.log"
+  max_size: "10MB"
+  rotation: 5
+  log_agents: true
+  log_thoughts: true
+  log_tools: true
+
+# === SECURITY ===
+security:
+  sandbox_mode: true
+  allow_file_operations: true
+  allow_command_execution: true
+  confirm_destructive: true
+  
+  restrictions:
+    - no_network_exfiltration
+    - no_system_modification
+    - no_other_users_files
+    
+# === PERFORMANCE ===
+performance:
+  cache_enabled: true
+  cache_dir: ".nexus_cache"
+  max_cache_size: "500MB"
+  prewarm_agents: true
+  smart_prefetching: true

@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Project Specific
+.nexus_cache/
+logs/
+.phantom_skv.pkl
+config/memory.json
+
+# Temporary Test Scripts
+diagnostic_test.py
+verify_fallback.py
+test_phantom_engine.py
+benchmark_gguf_singularity.py
